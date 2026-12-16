@@ -63,7 +63,8 @@ export default {
             },
             { role: "user", content: prompt }
           ],
-          max_tokens: 350
+          max_tokens: 350,
+          chat_template_kwargs: { enable_thinking: false }
         });
 
         const reply = result?.response ?? result?.choices?.[0]?.message?.content;
