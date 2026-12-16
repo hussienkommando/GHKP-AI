@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>G.H.K.P. AI</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{--gold:#d6b45c;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e7;font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 15px 34px}
+header{text-align:center;padding:22px 8px 18px;border-bottom:1px solid #3b321d}
+.mark{width:60px;height:60px;border:1px solid var(--gold);border-radius:18px;margin:auto;display:grid;place-items:center;color:var(--gold);font-size:23px;font-weight:bold}
+h1{color:var(--gold);font-size:25px;margin:13px 0 5px}.tag{color:var(--muted);font-size:12px}
+.notice{margin:16px 0;background:#17150f;border:1px solid #4b3e20;color:#e5cc83;padding:12px;border-radius:12px;font-size:12px;line-height:1.9}
+.panel{background:var(--panel);border:1px solid #302817;border-radius:16px;padding:15px;margin-top:14px}
+label{display:block;color:var(--gold);font-size:13px;margin-bottom:8px}
+textarea{width:100%;min-height:110px;resize:vertical;background:#090909;color:#fff;border:1px solid #4a402b;border-radius:10px;padding:12px;font:inherit;line-height:1.8}
+button{font:inherit;background:var(--gold);color:#17130a;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.secondary{background:#333;color:#fff}.reply{white-space:pre-wrap;line-height:1.95;min-height:48px;overflow-wrap:anywhere}
+.small{font-size:11px;color:var(--muted);line-height:1.9}.pill{display:inline-block;border:1px solid #5b4b28;color:#e6cc83;border-radius:20px;padding:4px 9px;font-size:11px}
+footer{text-align:center;color:#777;font-size:11px;margin-top:22px}
+</style></head>
+<body><main class="wrap">
+<header><div class="mark">G</div><h1>G.H.K.P. AI</h1><div class="tag">Beyond Artificial Intelligence</div></header>
+<div class="notice"><b>نسخه ۰.۲ — آماده اتصال به موتور هوش مصنوعی</b><br>
+این نسخه درخواست را به سرور پروژه می‌فرستد. تا وقتی سرور امن راه‌اندازی نشده باشد، پاسخ واقعی تولید نمی‌شود. کلیدها و رمزها نباید در این صفحه قرار بگیرند.</div>
+<section class="panel">
+<div class="row" style="justify-content:space-between"><label style="margin:0">موتور پاسخ‌گویی</label><span class="pill">مدل قابل تعویض</span></div>
+<p class="small">مدل پیش‌فرض سمت سرور تنظیم می‌شود؛ بعداً می‌توان مدل‌های دیگری را بدون تغییر رابط اضافه کرد.</p>
+<label for="prompt">درخواست تو</label><textarea id="prompt" maxlength="2000" placeholder="سؤالت را اینجا بنویس..."></textarea>
+<div class="row"><button id="send">ارسال به هوش مصنوعی</button><button id="clear" class="secondary" type="button">پاک کردن</button></div>
+<div class="small" id="status" role="status">وضعیت: سرور هنوز متصل نشده است.</div>
+</section>
+<section class="panel"><label>پاسخ G.H.K.P. AI</label><div id="reply" class="reply">پس از راه‌اندازی سرور، پاسخ واقعی اینجا نمایش داده می‌شود.</div></section>
+<section class="panel"><label>امنیت و حریم خصوصی</label><div class="small">• هیچ کلید API در کد مرورگر ذخیره نمی‌شود.<br>• درخواست‌ها فقط به سرور هم‌مبدأ فرستاده می‌شوند.<br>• در این نمونه، تاریخچه گفتگو روی سرور ذخیره نمی‌شود.<br>• نسخه آزمایشی است و پیش از استفاده عمومی باید محدودیت درخواست، پایش و آزمون امنیتی اضافه شود.</div></section>
+<footer>G.H.K.P. AI • Prototype 0.2</footer>
+</main>
+<script>
+const promptEl=document.getElementById('prompt'), reply=document.getElementById('reply'), statusEl=document.getElementById('status'), send=document.getElementById('send');
+send.addEventListener('click', async()=>{
+ const prompt=promptEl.value.trim();
+ if(!prompt){statusEl.textContent='لطفاً درخواستت را بنویس.';return;}
+ send.disabled=true; statusEl.textContent='در حال ارتباط با سرور...'; reply.textContent='لطفاً صبر کن…';
+ try{
+  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error||'خطا در پاسخ سرور ('+res.status+')');
+  reply.textContent=data.reply||'پاسخ خالی از سرور دریافت شد.';
+  statusEl.textContent='اتصال موفق • مدل: '+(data.model||'مدل سرور');
+ }catch(e){
+  reply.textContent='هنوز پاسخ هوش مصنوعی دریافت نشد.';
+  statusEl.textContent='اتصال برقرار نشد: '+e.message+' — سرور هنوز منتشر یا متصل نشده است.';
+ }finally{send.disabled=false;}
+});
+document.getElementById('clear').addEventListener('click',()=>{promptEl.value='';reply.textContent='متن پاک شد.';statusEl.textContent='آماده.';});
+</script></body></html>
