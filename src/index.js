@@ -1,11 +1,28 @@
-
 export const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 export const MAX_PROMPT_CHARS = 2000;
+export const MAX_HISTORY_MESSAGES = 10;
+
+export function sanitizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+
+  return history.slice(-MAX_HISTORY_MESSAGES)
+    .filter(m =>
+      m &&
+      ["user", "assistant"].includes(m.role) &&
+      typeof m.content === "string" &&
+      m.content.trim().length > 0 &&
+      m.content.length <= MAX_PROMPT_CHARS
+    )
+    .map(m => ({
+      role: m.role,
+      content: m.content.trim()
+    }));
+}
 
 export function validatePrompt(prompt) {
-  if (typeof prompt !== "string") return false;
-  const value = prompt.trim();
-  return value.length > 0 && value.length <= MAX_PROMPT_CHARS;
+  return typeof prompt === "string" &&
+    prompt.trim().length > 0 &&
+    prompt.trim().length <= MAX_PROMPT_CHARS;
 }
 
 function json(data, status = 200) {
@@ -25,7 +42,11 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return json({ ok: true, service: "G.H.K.P. AI", version: "0.4.0" });
+      return json({
+        ok: true,
+        service: "G.H.K.P. AI",
+        version: "0.5.0"
+      });
     }
 
     if (url.pathname === "/api/chat") {
@@ -50,6 +71,8 @@ export default {
         return json({ error: "متن باید بین ۱ تا ۲۰۰۰ نویسه باشد." }, 400);
       }
 
+      const history = sanitizeHistory(body.history);
+
       if (!env?.AI || typeof env.AI.run !== "function") {
         return json({ error: "موتور هوش مصنوعی متصل نیست." }, 503);
       }
@@ -61,6 +84,7 @@ export default {
               role: "system",
               content: "You are G.H.K.P. AI, a helpful and honest assistant. Reply in the user's language."
             },
+            ...history,
             { role: "user", content: prompt }
           ],
           max_tokens: 350,
@@ -73,7 +97,11 @@ export default {
           return json({ error: "پاسخ معتبری دریافت نشد." }, 502);
         }
 
-        return json({ reply: reply.trim(), model: MODEL });
+        return json({
+          reply: reply.trim(),
+          model: MODEL,
+          version: "0.5.0"
+        });
       } catch {
         return json({ error: "موتور هوش مصنوعی موقتاً در دسترس نیست." }, 503);
       }
@@ -81,6 +109,6 @@ export default {
 
     if (env?.ASSETS) return env.ASSETS.fetch(request);
 
-    return new Response("G.H.K.P. AI v0.4");
+    return new Response("G.H.K.P. AI v0.5");
   }
 };

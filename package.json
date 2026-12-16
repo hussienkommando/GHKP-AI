@@ -1,0 +1,24 @@
+{
+  "name": "ghkp_ai_v0_4_local",
+  "version": "1.0.0",
+  "description": "",
+  "main": "local-preview.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hussienkommando/GHKP-AI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/hussienkommando/GHKP-AI/issues"
+  },
+  "homepage": "https://github.com/hussienkommando/GHKP-AI#readme"
+}

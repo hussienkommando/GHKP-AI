@@ -1,62 +1,335 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><title>G.H.K.P. AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>G.H.K.P. AI</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <style>
 :root{--gold:#d6b45c;--bg:#090909;--panel:#151515;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e7;font-family:Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f1e7;font-family:Tahoma,Arial,sans-serif}
 .wrap{max-width:760px;margin:auto;padding:20px 15px 34px}
 header{text-align:center;padding:22px 8px 18px;border-bottom:1px solid #3b321d}
 .mark{width:60px;height:60px;border:1px solid var(--gold);border-radius:18px;margin:auto;display:grid;place-items:center;color:var(--gold);font-size:23px;font-weight:bold}
-h1{color:var(--gold);font-size:25px;margin:13px 0 5px}.tag{color:var(--muted);font-size:12px}
+h1{color:var(--gold);font-size:25px;margin:13px 0 5px}
+.tag{color:var(--muted);font-size:12px}
 .notice{margin:16px 0;background:#17150f;border:1px solid #4b3e20;color:#e5cc83;padding:12px;border-radius:12px;font-size:12px;line-height:1.9}
 .panel{background:var(--panel);border:1px solid #302817;border-radius:16px;padding:15px;margin-top:14px}
 label{display:block;color:var(--gold);font-size:13px;margin-bottom:8px}
-textarea{width:100%;min-height:110px;resize:vertical;background:#090909;color:#fff;border:1px solid #4a402b;border-radius:10px;padding:12px;font:inherit;line-height:1.8}
+textarea{width:100%;min-height:100px;resize:vertical;background:#090909;color:#fff;border:1px solid #4a402b;border-radius:10px;padding:12px;font:inherit;line-height:1.8}
 button{font:inherit;background:var(--gold);color:#17130a;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:11px}
-.secondary{background:#333;color:#fff}.reply{white-space:pre-wrap;line-height:1.95;min-height:48px;overflow-wrap:anywhere}
-.small{font-size:11px;color:var(--muted);line-height:1.9}.pill{display:inline-block;border:1px solid #5b4b28;color:#e6cc83;border-radius:20px;padding:4px 9px;font-size:11px}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.secondary{background:#333;color:#fff}
+.small{font-size:11px;color:var(--muted);line-height:1.9}
+.pill{display:inline-block;border:1px solid #5b4b28;color:#e6cc83;border-radius:20px;padding:4px 9px;font-size:11px}
+.messages{display:flex;flex-direction:column;gap:12px}
+.message{padding:12px;border-radius:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.user{background:#242017;border:1px solid #5b4b28}
+.assistant{background:#101820;border:1px solid #283746}
+.message-title{font-size:10px;color:var(--gold);margin-bottom:5px}
 footer{text-align:center;color:#777;font-size:11px;margin-top:22px}
-</style></head>
-<body><main class="wrap">
-<header><div class="mark">G</div><h1>G.H.K.P. AI</h1><div class="tag">Beyond Artificial Intelligence</div></header>
-<div class="notice"><b>نسخه ۰.۴ — موتور هوش مصنوعی متصل است</b><br>
-این نسخه درخواست را به سرور پروژه می‌فرستد. تا وقتی سرور امن راه‌اندازی نشده باشد، پاسخ واقعی تولید نمی‌شود. کلیدها و رمزها نباید در این صفحه قرار بگیرند.</div>
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="mark">G</div>
+<h1>G.H.K.P. AI</h1>
+<div class="tag">Beyond Artificial Intelligence</div>
+</header>
+
+<div class="notice">
+<b>نسخه ۰.۶ — مدیریت چندگفت‌وگو</b><br>
+ارتباط با موتور هوش مصنوعی برقرار می‌شود. تاریخچه گفتگو در مرورگر همین دستگاه ذخیره می‌شود.
+</div>
+
 <section class="panel">
-<div class="row" style="justify-content:space-between"><label style="margin:0">موتور پاسخ‌گویی</label><span class="pill">مدل قابل تعویض</span></div>
-<p class="small">مدل پیش‌فرض سمت سرور تنظیم می‌شود؛ بعداً می‌توان مدل‌های دیگری را بدون تغییر رابط اضافه کرد.</p>
-<label for="prompt">درخواست تو</label><textarea id="prompt" maxlength="2000" placeholder="سؤالت را اینجا بنویس..."></textarea>
-<div class="row"><button id="send">ارسال به هوش مصنوعی</button><button id="clear" class="secondary" type="button">پاک کردن</button></div>
+<div class="row" style="justify-content:space-between">
+<label style="margin:0">موتور پاسخ‌گویی</label>
+<span class="pill">مدل قابل تعویض</span>
+</div>
+<p class="small">مدل پیش‌فرض سمت سرور تنظیم می‌شود.</p>
+
 <div class="small" id="status" role="status">در حال بررسی اتصال سرور...</div>
 </section>
-<section class="panel"><label>پاسخ G.H.K.P. AI</label><div id="reply" class="reply">پس از راه‌اندازی سرور، پاسخ واقعی اینجا نمایش داده می‌شود.</div></section>
-<section class="panel"><label>امنیت و حریم خصوصی</label><div class="small">• هیچ کلید API در کد مرورگر ذخیره نمی‌شود.<br>• درخواست‌ها فقط به سرور هم‌مبدأ فرستاده می‌شوند.<br>• در این نمونه، تاریخچه گفتگو روی سرور ذخیره نمی‌شود.<br>• نسخه آزمایشی است و پیش از استفاده عمومی باید محدودیت درخواست، پایش و آزمون امنیتی اضافه شود.</div></section>
-<footer>G.H.K.P. AI • Prototype 0.4</footer>
-</main>
-<script>
-const promptEl=document.getElementById('prompt'), reply=document.getElementById('reply'), statusEl=document.getElementById('status'), send=document.getElementById('send');
-async function checkServer(){try{const r=await fetch('/api/health');const d=await r.json();statusEl.textContent=d.ok?'سرور متصل است • نسخه '+d.version:'سرور پاسخ معتبر نداد.';}catch(e){statusEl.textContent='ارتباط با سرور برقرار نشد.';}}
-checkServer();
-send.addEventListener('click', async()=>{
- const prompt=promptEl.value.trim();
- if(!prompt){statusEl.textContent='لطفاً درخواستت را بنویس.';return;}
- send.disabled=true; statusEl.textContent='در حال ارتباط با سرور...'; reply.textContent='لطفاً صبر کن…';
- try{
-  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.error||'خطا در پاسخ سرور ('+res.status+')');
-  reply.textContent=data.reply||'پاسخ خالی از سرور دریافت شد.';
-  statusEl.textContent='اتصال موفق • مدل: '+(data.model||'مدل سرور');
- }catch(e){
-  reply.textContent='هنوز پاسخ هوش مصنوعی دریافت نشد.';
-  statusEl.textContent='اتصال برقرار نشد: '+e.message+' — سرور هنوز منتشر یا متصل نشده است.';
- }finally{send.disabled=false;}
-});
-document.getElementById('clear').addEventListener('click',()=>{promptEl.value='';reply.textContent='متن پاک شد.';statusEl.textContent='آماده.';});
 
+<section class="panel">
+<label>گفت‌وگوهای من</label>
+<div class="row">
+<button id="newChat" type="button">گفت‌وگوی جدید</button>
+<button id="renameChat" class="secondary" type="button">تغییر نام</button>
+<button id="deleteChat" class="secondary" type="button">حذف این گفتگو</button>
+</div>
+<div id="chatList" class="messages"></div>
+</section>
+<section class="panel">
+<label>پیام‌های گفتگو</label>
+<div id="messages" class="messages">
+<div class="small">هنوز گفت‌وگویی انجام نشده است.</div>
+</div>
+</section>
+<section class="panel">
+<label for="prompt">پیام تو</label>
+<textarea id="prompt" maxlength="2000" placeholder="پیام خود را بنویس..."></textarea>
+<div class="row">
+<button id="send">ارسال پیام</button>
+</div>
+<div class="small">برای ارسال سریع‌تر می‌توانی از دکمه ارسال استفاده کنی.</div>
+</section>
+
+<section class="panel">
+<label>امنیت و حریم خصوصی</label>
+<div class="small">
+• کلید API در مرورگر ذخیره نمی‌شود.<br>
+• تاریخچه گفتگو در حافظه محلی مرورگر ذخیره می‌شود.<br>
+• فقط ۱۰ پیام قبلی برای ادامه مکالمه ارسال می‌شوند.<br>
+• از واردکردن رمزها و اطلاعات محرمانه خودداری کن.
+</div>
+</section>
+
+<footer>G.H.K.P. AI • Prototype 0.6</footer>
+</main>
+
+<script>
+const promptEl=document.getElementById('prompt');
+const messagesEl=document.getElementById('messages');
+const statusEl=document.getElementById('status');
+const send=document.getElementById('send');
+const STORAGE_KEY='ghkp_ai_chats_v06';
+const LEGACY_KEY='ghkp_ai_chat_v05';
+let chats=[];
+let activeChatId=null;
+let history=[];
+const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const activeChat=()=>chats.find(c=>c.id===activeChatId)||null;
+
+function saveHistory(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+ }catch(e){
+  statusEl.textContent='ذخیره گفتگوها ممکن نشد؛ فضای مرورگر را بررسی کن.';
+ }
+}
+
+function renderHistory(){
+ messagesEl.replaceChildren();
+ if(!history.length){
+  const empty=document.createElement('div');
+  empty.className='small';
+  empty.textContent='این گفتگو هنوز پیامی ندارد.';
+  messagesEl.appendChild(empty);
+  return;
+ }
+ history.forEach(item=>{
+  const box=document.createElement('div');
+  box.className='message '+(item.role==='user'?'user':'assistant');
+  const title=document.createElement('div');
+  title.className='message-title';
+  title.textContent=item.role==='user'?'شما':'G.H.K.P. AI';
+  const content=document.createElement('div');
+  content.textContent=item.content;
+  box.append(title,content);
+  messagesEl.appendChild(box);
+ });
+}
+
+function renderChats(){
+ const list=document.getElementById('chatList');
+ list.replaceChildren();
+ if(!chats.length){
+  const empty=document.createElement('div');
+  empty.className='small';
+  empty.textContent='هنوز گفت‌وگویی ساخته نشده است.';
+  list.appendChild(empty);
+  return;
+ }
+ chats.slice().sort((a,b)=>b.updatedAt-a.updatedAt).forEach(chat=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className=chat.id===activeChatId?'':'secondary';
+  button.style.width='100%';
+  button.style.textAlign='right';
+  button.textContent=chat.title||'گفت‌وگوی جدید';
+  button.addEventListener('click',()=>selectChat(chat.id));
+  list.appendChild(button);
+ });
+}
+
+function selectChat(id){
+ const chat=chats.find(c=>c.id===id);
+ if(!chat)return;
+ activeChatId=id;
+ history=chat.messages;
+ renderChats();
+ renderHistory();
+ statusEl.textContent='گفتگو باز شد.';
+}
+
+function createChat(){
+ const chat={id:makeId(),title:'گفت‌وگوی جدید',messages:[],createdAt:Date.now(),updatedAt:Date.now()};
+ chats.push(chat);
+ activeChatId=chat.id;
+ history=chat.messages;
+ saveHistory();
+ renderChats();
+ renderHistory();
+ statusEl.textContent='گفت‌وگوی جدید آماده است.';
+}
+
+function loadHistory(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+  if(Array.isArray(saved)){
+   chats=saved.filter(c=>c&&typeof c.id==='string'&&Array.isArray(c.messages))
+    .map(c=>({
+     id:c.id,
+     title:typeof c.title==='string'?c.title:'گفت‌وگوی جدید',
+     messages:c.messages.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&m.content.trim()).slice(-40),
+     createdAt:Number(c.createdAt)||Date.now(),
+     updatedAt:Number(c.updatedAt)||Date.now()
+    }));
+  }else{
+   const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'[]');
+   if(Array.isArray(legacy)&&legacy.length){
+    const messages=legacy.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&m.content.trim()).slice(-40);
+    chats.push({id:makeId(),title:'گفت‌وگوی قبلی',messages,createdAt:Date.now(),updatedAt:Date.now()});
+   }
+  }
+ }catch(e){chats=[];}
+ if(chats.length)selectChat(chats[0].id);
+ else createChat();
+ saveHistory();
+ renderChats();
+}
+
+document.getElementById('newChat').addEventListener('click',createChat);
+
+document.getElementById('renameChat').addEventListener('click',()=>{
+ const chat=activeChat();
+ if(!chat)return;
+ const name=window.prompt('نام جدید گفتگو را وارد کن:',chat.title);
+ if(name&&name.trim()){
+  chat.title=name.trim().slice(0,60);
+  chat.updatedAt=Date.now();
+  saveHistory();
+  renderChats();
+ }
+});
+
+document.getElementById('deleteChat').addEventListener('click',()=>{
+ if(!activeChat())return;
+ if(!window.confirm('این گفتگو از حافظه این مرورگر حذف شود؟'))return;
+ chats=chats.filter(c=>c.id!==activeChatId);
+ activeChatId=null;
+ history=[];
+ if(chats.length)selectChat(chats[0].id);
+ else createChat();
+ saveHistory();
+ renderChats();
+});
+
+async function checkServer(){
+ try{
+  const r=await fetch('/api/health');
+  const d=await r.json();
+  statusEl.textContent=d.ok
+   ?'سرور متصل است • نسخه '+d.version
+   :'سرور پاسخ معتبر نداد.';
+ }catch(e){
+  statusEl.textContent='ارتباط با سرور برقرار نشد.';
+ }
+}
+
+async function sendMessage(){
+ const prompt=promptEl.value.trim();
+
+ if(!prompt){
+  statusEl.textContent='لطفاً پیام خود را بنویس.';
+  return;
+ }
+
+ if(prompt.length>2000){
+  statusEl.textContent='پیام بیش از حد طولانی است.';
+  return;
+ }
+
+ send.disabled=true;
+ statusEl.textContent='در حال دریافت پاسخ...';
+
+ const chatId=activeChatId;
+ const targetChat=chats.find(c=>c.id===chatId);
+ if(!targetChat){
+  statusEl.textContent='ابتدا یک گفتگو بساز.';
+  return;
+ }
+ const previousHistory=targetChat.messages.slice(-10);
+
+ try{
+  const started=Date.now();
+
+  const res=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    prompt,
+    history:previousHistory
+   })
+  });
+
+  const data=await res.json().catch(()=>({}));
+
+  if(!res.ok){
+   throw new Error(data.error||'خطای سرور: '+res.status);
+  }
+
+  if(typeof data.reply!=='string'||!data.reply.trim()){
+   throw new Error('پاسخ معتبری دریافت نشد.');
+  }
+
+  targetChat.messages.push({role:'user',content:prompt});
+  targetChat.messages.push({role:'assistant',content:data.reply.trim()});
+  targetChat.messages=targetChat.messages.slice(-40);
+  targetChat.updatedAt=Date.now();
+  if(targetChat.title==='گفت‌وگوی جدید')targetChat.title=prompt.slice(0,35);
+  if(activeChatId===chatId){
+   history=targetChat.messages;
+   renderHistory();
+  }
+  saveHistory();
+  renderChats();
+
+  promptEl.value='';
+  statusEl.textContent='پاسخ دریافت شد • '+((Date.now()-started)/1000).toFixed(1)+' ثانیه • '+(data.model||'مدل سرور');
+
+ }catch(e){
+  statusEl.textContent='خطا: '+e.message;
+ }finally{
+  send.disabled=false;
+  promptEl.focus();
+ }
+}
+
+send.addEventListener('click',sendMessage);
+
+promptEl.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
+
+
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("/sw.js").catch(error => console.error("Service Worker:", error));
+ });
+}
+
+loadHistory();
+checkServer();
 </script>
 </body>
 </html>
