@@ -23,21 +23,23 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:22px}
 </style></head>
 <body><main class="wrap">
 <header><div class="mark">G</div><h1>G.H.K.P. AI</h1><div class="tag">Beyond Artificial Intelligence</div></header>
-<div class="notice"><b>نسخه ۰.۲ — آماده اتصال به موتور هوش مصنوعی</b><br>
+<div class="notice"><b>نسخه ۰.۴ — موتور هوش مصنوعی متصل است</b><br>
 این نسخه درخواست را به سرور پروژه می‌فرستد. تا وقتی سرور امن راه‌اندازی نشده باشد، پاسخ واقعی تولید نمی‌شود. کلیدها و رمزها نباید در این صفحه قرار بگیرند.</div>
 <section class="panel">
 <div class="row" style="justify-content:space-between"><label style="margin:0">موتور پاسخ‌گویی</label><span class="pill">مدل قابل تعویض</span></div>
 <p class="small">مدل پیش‌فرض سمت سرور تنظیم می‌شود؛ بعداً می‌توان مدل‌های دیگری را بدون تغییر رابط اضافه کرد.</p>
 <label for="prompt">درخواست تو</label><textarea id="prompt" maxlength="2000" placeholder="سؤالت را اینجا بنویس..."></textarea>
 <div class="row"><button id="send">ارسال به هوش مصنوعی</button><button id="clear" class="secondary" type="button">پاک کردن</button></div>
-<div class="small" id="status" role="status">وضعیت: سرور هنوز متصل نشده است.</div>
+<div class="small" id="status" role="status">در حال بررسی اتصال سرور...</div>
 </section>
 <section class="panel"><label>پاسخ G.H.K.P. AI</label><div id="reply" class="reply">پس از راه‌اندازی سرور، پاسخ واقعی اینجا نمایش داده می‌شود.</div></section>
 <section class="panel"><label>امنیت و حریم خصوصی</label><div class="small">• هیچ کلید API در کد مرورگر ذخیره نمی‌شود.<br>• درخواست‌ها فقط به سرور هم‌مبدأ فرستاده می‌شوند.<br>• در این نمونه، تاریخچه گفتگو روی سرور ذخیره نمی‌شود.<br>• نسخه آزمایشی است و پیش از استفاده عمومی باید محدودیت درخواست، پایش و آزمون امنیتی اضافه شود.</div></section>
-<footer>G.H.K.P. AI • Prototype 0.2</footer>
+<footer>G.H.K.P. AI • Prototype 0.4</footer>
 </main>
 <script>
 const promptEl=document.getElementById('prompt'), reply=document.getElementById('reply'), statusEl=document.getElementById('status'), send=document.getElementById('send');
+async function checkServer(){try{const r=await fetch('/api/health');const d=await r.json();statusEl.textContent=d.ok?'سرور متصل است • نسخه '+d.version:'سرور پاسخ معتبر نداد.';}catch(e){statusEl.textContent='ارتباط با سرور برقرار نشد.';}}
+checkServer();
 send.addEventListener('click', async()=>{
  const prompt=promptEl.value.trim();
  if(!prompt){statusEl.textContent='لطفاً درخواستت را بنویس.';return;}
@@ -54,4 +56,7 @@ send.addEventListener('click', async()=>{
  }finally{send.disabled=false;}
 });
 document.getElementById('clear').addEventListener('click',()=>{promptEl.value='';reply.textContent='متن پاک شد.';statusEl.textContent='آماده.';});
-</script></body></html>
+
+</script>
+</body>
+</html>

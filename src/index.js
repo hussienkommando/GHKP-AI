@@ -63,7 +63,7 @@ export default {
             },
             { role: "user", content: prompt }
           ],
-          max_tokens: 700
+          max_tokens: 350
         });
 
         const reply = result?.response ?? result?.choices?.[0]?.message?.content;
